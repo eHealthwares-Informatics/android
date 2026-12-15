@@ -47,6 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ehealthwares.rxsoft.data.remote.dto.ExchangeMessage
+import com.ehealthwares.rxsoft.ui.components.MarkdownText
 import com.ehealthwares.rxsoft.ui.designsystem.token.SpacingTokens
 
 /**
@@ -263,12 +264,21 @@ private fun ChatBubble(
                         )
                         .padding(SpacingTokens.md),
                 ) {
-                    Text(
-                        text = message.text,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = if (isMe) MaterialTheme.colorScheme.onPrimary
-                        else MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    if (isMe) {
+                        Text(
+                            text = message.text,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                        )
+                    } else {
+                        MarkdownText(
+                            text = message.text,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            linkColor = MaterialTheme.colorScheme.primary,
+                            codeBackground = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.12f),
+                        )
+                    }
                 }
             }
             Text(
@@ -296,11 +306,12 @@ private fun OptionCard(
             .padding(SpacingTokens.md),
         verticalArrangement = Arrangement.spacedBy(SpacingTokens.sm),
     ) {
-        Text(
+        MarkdownText(
             text = parsed.title,
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
+            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
             color = MaterialTheme.colorScheme.onSurface,
+            linkColor = MaterialTheme.colorScheme.primary,
+            codeBackground = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
         )
         parsed.options.forEach { option ->
             ElevatedButton(
